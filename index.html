@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MasarPool — Student Campus Carpooling</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background-color: #0e3b32;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(36, 158, 120, 0.45), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(235, 182, 52, 0.25), transparent 42%),
+        linear-gradient(135deg, #0d362e 0%, #144954 55%, #193748 100%);
+      background-attachment: fixed;
+      color: #16211c;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      background-color: #092620;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #5eead4;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #e6f4f0;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+    }
+
+    nav a:hover,
+    nav a.active {
+      background-color: #147a59;
+      color: #ffffff;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(125deg, #10473b 0%, #175c63 60%, #244b5a 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 2.3rem;
+      margin-top: 1.5rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .hero-bg-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero > *:not(.hero-bg-art) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      color: #d8eee7;
+      max-width: 68ch;
+      margin-bottom: 1.2rem;
+    }
+
+    .quick-search {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .section {
+      margin: 2rem 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .section-title-light {
+      color: #ffffff;
+    }
+
+    .owner-tag {
+      font-size: 0.82rem;
+      background-color: #d8f5eb;
+      color: #0b4f38;
+      border: 1px solid #9ad7c2;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .card {
+      background-color: #eef6f2;
+      border: 1px solid #bfd7cc;
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .card:hover {
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.26);
+    }
+
+    .ride-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      color: #3f544b;
+      font-size: 0.92rem;
+      margin: 0.6rem 0 0.9rem;
+    }
+
+    .price-badge {
+      font-weight: 700;
+      color: #0e6648;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #9eb9ad;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background-color: #f8fcfa;
+      color: #16211c;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    button,
+    .btn-link {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 0.62rem 1rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background-color: #147a59;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover,
+    .btn-link:hover {
+      background-color: #0e5940;
+    }
+
+    .btn-secondary {
+      background-color: #d9ece3;
+      color: #12261e;
+      border: 1px solid #adc9bc;
+    }
+
+    .btn-secondary:hover {
+      background-color: #c5e0d4;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: #092620;
+      color: #cde3dc;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 860px) {
+      .grid-3,
+      .quick-search {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-page="home">
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">MasarPool</a>
+      <nav aria-label="Main Navigation">
+        <a class="active" href="index.html">Home</a>
+        <a href="search.html">Ride Search</a>
+        <a href="driver.html">Driver Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <svg class="hero-bg-art" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g fill="#5eead4">
+          <rect x="360" y="160" width="55" height="260" rx="4" />
+          <rect x="430" y="120" width="65" height="300" rx="4" />
+          <rect x="510" y="180" width="52" height="240" rx="4" />
+          <rect x="578" y="140" width="68" height="280" rx="4" />
+          <rect x="662" y="165" width="58" height="255" rx="4" />
+          <rect x="736" y="125" width="62" height="295" rx="4" />
+          <rect x="814" y="185" width="54" height="235" rx="4" />
+          <rect x="884" y="150" width="60" height="270" rx="4" />
+        </g>
+
+        <path
+          d="M 455 170 Q 640 60, 810 140 T 1020 115"
+          fill="none"
+          stroke="#fbbf24"
+          stroke-width="4"
+          stroke-dasharray="8 8"
+        />
+
+        <circle cx="455" cy="170" r="10" fill="#fbbf24" />
+        <circle cx="1020" cy="115" r="10" fill="#5eead4" />
+      </svg>
+
+      <span class="owner-tag">Home & Overview • Moataz Mohamed & Moataz Gamal</span>
+      <h1 style="margin-top: 0.6rem;">Student Campus Carpooling</h1>
+      <p>
+        Share rides, save money, and commute together. Connect with verified student drivers going to
+        campus from your neighborhood with fair fuel splits.
+      </p>
+
+      <form id="homeQuickSearch" class="quick-search">
+        <select id="quickPickup" aria-label="Pickup Area">
+          <option value="">All Pickup Areas</option>
+          <option value="Maadi">Maadi</option>
+          <option value="Zamalek">Zamalek</option>
+          <option value="Downtown">Downtown</option>
+          <option value="Nasr City">Nasr City</option>
+        </select>
+
+        <select id="quickGate" aria-label="Campus Gate">
+          <option value="">All Campus Gates</option>
+          <option value="Main Gate">Main Gate</option>
+          <option value="North Gate">North Gate</option>
+          <option value="Engineering Gate">Engineering Gate</option>
+        </select>
+
+        <button type="submit" class="btn-primary">Search Rides</button>
+      </form>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title-light">How It Works</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Search</h3>
+          <p>Filter upcoming campus rides by pickup area, gate, and max gas split.</p>
+        </div>
+        <div class="card">
+          <h3>2. Check & Join</h3>
+          <p>Check driver verification, car details, ratings, and available seats.</p>
+        </div>
+        <div class="card">
+          <h3>3. Ride Safely</h3>
+          <p>Travel with classmates and save ride info for an emergency contact if needed.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title-light">Upcoming Campus Rides</h2>
+        <a href="search.html" class="btn-secondary">View All Rides</a>
+      </div>
+      <div class="grid-3" id="featuredRides"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      MasarPool • BINF 301 Information & Communication Architecture • Moataz Mohamed (16005907) & Moataz Gamal (13006293)
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

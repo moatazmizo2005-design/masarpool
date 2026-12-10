@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Ride Search — MasarPool</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background-color: #0e3b32;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(36, 158, 120, 0.45), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(235, 182, 52, 0.25), transparent 42%),
+        linear-gradient(135deg, #0d362e 0%, #144954 55%, #193748 100%);
+      background-attachment: fixed;
+      color: #16211c;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      background-color: #092620;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #5eead4;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #e6f4f0;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+    }
+
+    nav a:hover,
+    nav a.active {
+      background-color: #147a59;
+      color: #ffffff;
+    }
+
+    .section {
+      margin: 2rem 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .page-title-block h1,
+    .section-title-light {
+      color: #ffffff;
+    }
+
+    .page-title-block p {
+      color: #d4eae3;
+    }
+
+    .owner-tag {
+      font-size: 0.82rem;
+      background-color: #d8f5eb;
+      color: #0b4f38;
+      border: 1px solid #9ad7c2;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .search-layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 1.4rem;
+      align-items: start;
+    }
+
+    .card {
+      background-color: #eef6f2;
+      border: 1px solid #bfd7cc;
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .card:hover {
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.26);
+    }
+
+    .ride-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      color: #3f544b;
+      font-size: 0.92rem;
+      margin: 0.6rem 0 0.9rem;
+    }
+
+    .price-badge {
+      font-weight: 700;
+      color: #0e6648;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.9rem;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #16211c;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #9eb9ad;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background-color: #f8fcfa;
+      color: #16211c;
+    }
+
+    input:focus,
+    select:focus {
+      outline: 2px solid rgba(20, 122, 89, 0.3);
+      border-color: #147a59;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .checkbox-row input {
+      width: auto;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    button,
+    .btn-link {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 0.62rem 1rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background-color: #147a59;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover,
+    .btn-link:hover {
+      background-color: #0e5940;
+    }
+
+    .btn-secondary {
+      background-color: #d9ece3;
+      color: #12261e;
+      border: 1px solid #adc9bc;
+    }
+
+    .btn-secondary:hover {
+      background-color: #c5e0d4;
+    }
+
+    .alert-error {
+      background-color: #fde8e8;
+      color: #a61b1b;
+      border: 1px solid #f3bcbc;
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: 0.45rem;
+    }
+
+    .empty-box {
+      background-color: #eef6f2;
+      border: 2px dashed #9eb9ad;
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      color: #3f544b;
+      font-weight: 600;
+    }
+
+    .rate-box {
+      background-color: #d9eee4;
+      border: 1px solid #a8cbb9;
+      border-radius: 8px;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.88rem;
+      color: #16211c;
+      margin-top: 1rem;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: #092620;
+      color: #cde3dc;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 860px) {
+      .grid-3,
+      .search-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-page="search">
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">MasarPool</a>
+      <nav aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a class="active" href="search.html">Ride Search</a>
+        <a href="driver.html">Driver Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <div class="section-header">
+      <div class="page-title-block">
+        <h1>Campus Ride Search & Route Filter</h1>
+        <p>Find classmates heading to campus along your route and budget.</p>
+      </div>
+      <span class="owner-tag">Feature 1 • Moataz Mohamed (16005907)</span>
+    </div>
+
+    <div class="search-layout">
+      <aside class="card">
+        <h2 style="margin-bottom: 0.9rem;">Filters</h2>
+        <form id="filterForm" novalidate>
+          <div class="field">
+            <label for="pickupSelect">Pickup Neighborhood</label>
+            <select id="pickupSelect">
+              <option value="">All Neighborhoods</option>
+              <option value="Maadi">Maadi</option>
+              <option value="Zamalek">Zamalek</option>
+              <option value="Downtown">Downtown</option>
+              <option value="Nasr City">Nasr City</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="gateSelect">Campus Destination</label>
+            <select id="gateSelect">
+              <option value="">All Campus Gates</option>
+              <option value="Main Gate">Main Gate</option>
+              <option value="North Gate">North Gate</option>
+              <option value="Engineering Gate">Engineering Gate</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="maxPriceInput">Max Gas Split (EGP)</label>
+            <input type="number" id="maxPriceInput" placeholder="e.g. 60" min="1" step="1" />
+            <div id="priceError" class="alert-error" hidden></div>
+          </div>
+
+          <div class="field">
+            <label for="currencySelect">Show Gas Split Also In</label>
+            <select id="currencySelect">
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="SAR">SAR</option>
+            </select>
+          </div>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="openSeatsOnly" />
+            <label for="openSeatsOnly" style="font-weight: 500; margin: 0;">
+              Show rides with available seats only
+            </label>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn-primary">Apply Filters</button>
+            <button type="button" id="clearFiltersBtn" class="btn-secondary">Clear</button>
+          </div>
+
+          <div id="exchangeRateBox" class="rate-box">
+            Loading live EGP exchange rates...
+          </div>
+        </form>
+      </aside>
+
+      <section>
+        <div class="section-header">
+          <strong id="rideCountText" class="section-title-light">0 rides found</strong>
+        </div>
+        <div id="ridesContainer" class="grid-3"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      MasarPool • Feature 1 Owner: Moataz Mohamed (16005907)
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
